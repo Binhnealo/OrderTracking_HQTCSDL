@@ -15,7 +15,6 @@
         setOrder(null);
 
         try {
-        // Gọi xuống Backend Node.js
         const response = await fetch(
             `http://localhost:3001/api/tracking/${inputCode}`
         );
@@ -31,13 +30,19 @@
         } finally {
         setLoading(false);
         }
-        const getStatusColor = (status) => {
+    };
+    const getStatusColor = (status) => {
             switch (status) {
                 case 'Đang xử lý':
                     return 'text-yellow-500';
+                case 'Đang giao hàng':
+                    return 'text-blue-500';
+                case 'Giao thành công':
+                    return 'text-green-500';
+                default:
+                    return 'text-red-500';
             }
         }
-    };
 console.log(order?.TrangThai)
     return (
         <div className="p-12 font-sans text-center">
@@ -83,7 +88,7 @@ console.log(order?.TrangThai)
                 </p>
                 <p>
                 <strong>Trạng thái:</strong>{" "}
-                <span className="text-green-500 font-bold">
+                <span className={`font-bold ${getStatusColor(order.TrangThai)}`}>
                     {order.TrangThai}
                 </span>
                 </p>
