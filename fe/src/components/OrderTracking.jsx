@@ -45,7 +45,9 @@
         }
 console.log(order?.TrangThai)
     return (
-        <div className="p-12 font-sans text-center">
+        
+
+        <div className="p-12 font-sans  text-center">
         <h1 className="pb-4">Tra cứu đơn hàng</h1>
 
         <div className="flex gap-2.5 mb-5">
@@ -56,7 +58,7 @@ console.log(order?.TrangThai)
             onChange={(e) => setInputCode(e.target.value)}
             className="border border-gray-300 rounded-xs p-2.5 w-80 text-lg"
             />
-            <button onClick={handleSearch} className="py-2.5 px-5 cursor-pointer">
+            <button onClick={handleSearch} className="py-2.5 px-5 cursor-pointer border border-gray-300">
             {loading ? "Đang tìm..." : "Tra cứu"}
             </button>
         </div>
